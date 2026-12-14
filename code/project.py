@@ -1,19 +1,18 @@
-# =====================================
-# IMPORT LIBRARIES
-# =====================================
+## IMPORT LIBRARIES
+
 import streamlit as st
 from app_data import setup, get_data
 
-# =====================================
-# HOMEPAGE
-# =====================================
+
+## HOMEPAGE
+
 setup("Do NFL Players Perform Better After Getting Paid?")
 
 df, seasons = get_data()
 
-# =====================================
-# RESEARCH QUESTION
-# =====================================
+
+## RESEARCH QUESTION
+
 st.markdown("### Research Question")
 
 st.write(
@@ -21,18 +20,18 @@ st.write(
     "signing a new contract?"
 )
 
-# =====================================
-# DATASET OVERVIEW
-# =====================================
+
+## DATASET OVERVIEW
+
 a, b, c = st.columns(3)
 
 a.metric("Contracts", len(df))
 b.metric("Unique Players", df.gsis_id.nunique())
 c.metric("Positions", df.position.nunique())
 
-# =====================================
-# PROJECT OVERVIEW
-# =====================================
+
+## PROJECT OVERVIEW
+
 st.markdown("### Project Overview")
 
 st.write(
@@ -48,9 +47,9 @@ st.write(
     "The contract signing season is excluded."
 )
 
-# =====================================
-# DASHBOARD NAVIGATION
-# =====================================
+
+## DASHBOARD NAVIGATION
+
 st.markdown("### Explore the Dashboard")
 
 st.markdown("""

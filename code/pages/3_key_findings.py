@@ -1,19 +1,18 @@
-# =====================================
-# IMPORT LIBRARIES
-# =====================================
+## IMPORT LIBRARIES
+
 import streamlit as st
 from app_data import setup, get_data
 
-# =====================================
-# PAGE SETUP
-# =====================================
+
+## PAGE SETUP
+
 setup("Key Findings")
 
 df, seasons = get_data()
 
-# =====================================
-# OVERALL PERFORMANCE
-# =====================================
+
+## OVERALL PERFORMANCE
+
 st.header("Overall Performance")
 
 before = df["fantasy_ppg_before"].mean()
@@ -32,9 +31,9 @@ st.write(
     "in fantasy points per game after signing a new contract."
 )
 
-# =====================================
-# PERFORMANCE OUTCOMES
-# =====================================
+
+## PERFORMANCE OUTCOMES
+
 st.header("Performance Outcomes")
 
 improved = (df["fantasy_ppg_change"] > 0).sum()
@@ -50,9 +49,9 @@ st.write(
     "performance than improving performance."
 )
 
-# =====================================
-# KEY TAKEAWAYS
-# =====================================
+
+## KEY TAKEAWAYS
+
 st.header("Key Takeaways")
 
 st.markdown("""
@@ -64,9 +63,9 @@ st.markdown("""
 - Individual player outcomes varied considerably.
 """)
 
-# =====================================
-# LIMITATIONS
-# =====================================
+
+## LIMITATIONS
+
 st.header("Limitations")
 
 st.markdown("""
@@ -81,9 +80,9 @@ st.markdown("""
   than a causal relationship.
 """)
 
-# =====================================
-# CONCLUSION
-# =====================================
+
+## CONCLUSION
+
 st.header("Conclusion")
 
 st.write(
