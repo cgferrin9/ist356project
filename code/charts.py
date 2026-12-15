@@ -14,7 +14,9 @@ def before_after(df, metric, group=None):
     data = df.groupby(group)[cols].mean().reset_index() if group else pd.DataFrame([df[cols].mean()])
     data = data.melt(id_vars=[group] if group else [], value_vars=cols, var_name='Period', value_name='Performance')
     data['Period'] = data.Period.map(dict(zip(cols, ['Before', 'After'])))
-    fig = px.bar(data, x=group or 'Period', y='Performance', color='Period', barmode='group' if group else 'overlay', color_discrete_map={'Before': '#94a3b8', 'After': '#2563eb'}, labels={'Performance': LABELS[metric]}, title='Before vs. After', text_auto='.2f')
+    fig = px.bar(data, x=group or 'Period', y='Performance', color='Period', barmode='group' if group else 'overlay',
+                  color_discrete_map={'Before': '#94a3b8', 'After': '#2563eb'}, labels={'Performance': LABELS[metric]}, 
+                  title='Before vs. After', text_auto='.2f')
     fig.update_traces(marker_opacity=1, opacity=1, textposition='outside', cliponaxis=False)
     fig.update_layout(bargap=0.15, bargroupgap=0.05, showlegend=bool(group), height=400, xaxis_title=None)
     return fig
@@ -46,7 +48,10 @@ def trends(seasons, metric, group=None):
     """Plot mean performance by relative season, omitting signing year."""
     keys = ([group] if group else []) + ['relative_year']
     data = seasons.groupby(keys, as_index=False)[metric].mean()
-    fig = px.line(data, x='relative_year', y=metric, color=group, color_discrete_sequence=['#2563EB', '#64748B', '#0D9488'], markers=True, labels={'relative_year': 'Years relative to signing', metric: LABELS[metric]}, title='Season-by-season performance')
+    fig = px.line(data, x='relative_year', y=metric, 
+                  color=group, color_discrete_sequence=['#2563EB', '#64748B', '#0D9488'], 
+                  markers=True, labels={'relative_year': 'Years relative to signing', metric: LABELS[metric]},
+                    title='Season-by-season performance')
     fig.add_vline(x=0, line_dash='dash', annotation_text='Signing year')
     fig.update_xaxes(tickvals=[-2, -1, 0, 1, 2])
     return fig
